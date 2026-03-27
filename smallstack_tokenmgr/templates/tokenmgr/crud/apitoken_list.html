@@ -1,0 +1,55 @@
+{% extends "tokenmgr/base.html" %}
+{% load theme_tags crud_tags %}
+
+{% block title %}API Tokens{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block page_header %}
+<div class="page-header-bleed page-header-with-actions">
+    <div class="page-header-content">
+        <h1>API Tokens</h1>
+        <p class="page-subtitle">Manage bearer tokens for API authentication</p>
+        <nav style="margin-top: 0.5rem; font-size: 0.8rem;">
+            <a href="{% url 'website:home' %}" style="color: var(--body-quiet-color); text-decoration: none;">Home</a>
+            <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+            <span style="color: var(--body-fg);">API Tokens</span>
+        </nav>
+    </div>
+    <div class="page-header-actions">
+        <a href="{% url 'tokenmgr:token-create' %}" class="btn-primary">+ New Token</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+{% include "tokenmgr/includes/stats_cards.html" with stats=overview_stats is_overview=True %}
+
+<div class="card" id="crud-content">
+    <div class="card-body">
+        {% include "smallstack/crud/includes/list_toolbar.html" %}
+
+        <div id="crud-list-content">
+            {% if display_template %}
+                <div id="crud-display-area">
+                    {% include display_template %}
+                </div>
+            {% elif use_tables2 %}
+                {% load django_tables2 %}
+                {% render_table table %}
+            {% elif object_list %}
+                {% crud_table %}
+            {% else %}
+                <p style="color: var(--body-quiet-color); padding: 2rem 0; text-align: center;">
+                    No API tokens yet.
+                    <a href="{% url 'tokenmgr:token-create' %}" style="color: var(--primary);">Create one now?</a>
+                </p>
+            {% endif %}
+
+            {% if not use_tables2 and not display_template and is_paginated %}
+            {% render_paginator page_obj "#crud-content" %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

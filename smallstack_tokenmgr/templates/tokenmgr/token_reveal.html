@@ -1,0 +1,53 @@
+{% extends "tokenmgr/base.html" %}
+{% load theme_tags static %}
+
+{% block title %}Token Created{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block page_header %}
+<div class="page-header-bleed">
+    <h1>Token Created</h1>
+    <p class="page-subtitle">{{ token.name }}</p>
+    <nav style="margin-top: 0.5rem; font-size: 0.8rem;">
+        <a href="{% url 'website:home' %}" style="color: var(--body-quiet-color); text-decoration: none;">Home</a>
+        <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+        <a href="{% url 'tokenmgr:token-list' %}" style="color: var(--body-quiet-color); text-decoration: none;">API Tokens</a>
+        <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+        <span style="color: var(--body-fg);">Token Created</span>
+    </nav>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px;">
+    <div class="card-body">
+        <div class="tokenmgr-warning-callout">
+            <strong>Copy your token now.</strong>
+            This is the only time you will see the full token. It cannot be retrieved later.
+        </div>
+
+        <div class="tokenmgr-reveal-box">
+            <code id="token-key">{{ raw_key }}</code>
+            <button type="button" class="btn-sm tokenmgr-copy-btn" onclick="copyToken()" title="Copy to clipboard">
+                <span id="copy-label">Copy</span>
+            </button>
+        </div>
+
+        <div class="tokenmgr-curl-example">
+            <p style="margin-bottom: 0.5rem; font-weight: 500;">Example usage:</p>
+            <pre><code>curl -H "Authorization: Bearer {{ raw_key }}" \
+     https://your-domain.com/api/...</code></pre>
+        </div>
+
+        <div class="form-actions" style="margin-top: 1.5rem;">
+            <a href="{% url 'tokenmgr:token-list' %}" class="btn-primary">Done</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'tokenmgr/tokenmgr.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "tokenmgr/base.html" %}
+{% load theme_tags %}
+
+{% block title %}Create API Token{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block page_header %}
+<div class="page-header-bleed">
+    <h1>Create API Token</h1>
+    <p class="page-subtitle">Generate a new bearer token for API authentication</p>
+    <nav style="margin-top: 0.5rem; font-size: 0.8rem;">
+        <a href="{% url 'website:home' %}" style="color: var(--body-quiet-color); text-decoration: none;">Home</a>
+        <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+        <a href="{% url 'tokenmgr:token-list' %}" style="color: var(--body-quiet-color); text-decoration: none;">API Tokens</a>
+        <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+        <span style="color: var(--body-fg);">Create</span>
+    </nav>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="post" class="crud-form">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="crud-field{% if field.errors %} has-error{% endif %}">
+                <label class="crud-label">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="required">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                <div class="crud-help">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                <div class="crud-error">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <div class="crud-actions">
+                <button type="submit" class="btn-save">Create Token</button>
+                <a href="{% url 'tokenmgr:token-list' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

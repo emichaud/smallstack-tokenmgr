@@ -1,0 +1,39 @@
+{% if is_overview %}
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="stat-card-value">{{ stats.total_tokens }}</div>
+        <div class="stat-card-label">Total Tokens</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-value">{{ stats.active_tokens }}</div>
+        <div class="stat-card-label">Active</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-value">{{ stats.volume_24h }}</div>
+        <div class="stat-card-label">Requests (24h)</div>
+    </div>
+</div>
+{% else %}
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="stat-card-value">{{ stats.total_requests }}</div>
+        <div class="stat-card-label">Requests ({{ stats.hours }}h)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-value">{{ stats.avg_response_time_ms }}ms</div>
+        <div class="stat-card-label">Avg Response</div>
+    </div>
+    {% if stats.status_breakdown %}
+    <div class="stat-card">
+        <div class="stat-card-value">
+            {% for code, count in stats.status_breakdown.items %}
+                <span class="badge {% if code >= 200 and code < 300 %}badge-success{% elif code >= 400 %}badge-error{% else %}badge-warning{% endif %}">
+                    {{ code }}: {{ count }}
+                </span>
+            {% endfor %}
+        </div>
+        <div class="stat-card-label">Status Codes</div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}

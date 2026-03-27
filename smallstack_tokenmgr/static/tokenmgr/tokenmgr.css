@@ -1,0 +1,133 @@
+/* Token Manager styles */
+
+/* Detail page grid */
+.tokenmgr-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .tokenmgr-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Time range buttons */
+.tokenmgr-time-range {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.tokenmgr-time-range .btn-sm {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius-sm, 4px);
+    background: transparent;
+    color: var(--body-fg);
+    cursor: pointer;
+}
+
+.tokenmgr-time-range .btn-sm.active {
+    background: var(--primary);
+    color: var(--button-fg, #fff);
+    border-color: var(--primary);
+}
+
+/* Warning callout on reveal page */
+.tokenmgr-warning-callout {
+    background: color-mix(in srgb, var(--warning-color, #f0ad4e) 15%, var(--card-bg, #1a1a2e));
+    border: 1px solid color-mix(in srgb, var(--warning-color, #f0ad4e) 40%, transparent);
+    border-radius: var(--radius-sm, 4px);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Token reveal box */
+.tokenmgr-reveal-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--body-bg, #0f0f23);
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius-sm, 4px);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tokenmgr-reveal-box code {
+    flex: 1;
+    font-family: monospace;
+    font-size: 0.85rem;
+    word-break: break-all;
+    user-select: all;
+}
+
+.tokenmgr-copy-btn {
+    flex-shrink: 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius-sm, 4px);
+    background: var(--card-bg, #1a1a2e);
+    color: var(--body-fg);
+    cursor: pointer;
+}
+
+.tokenmgr-copy-btn:hover {
+    background: var(--primary);
+    color: var(--button-fg, #fff);
+    border-color: var(--primary);
+}
+
+/* cURL example */
+.tokenmgr-curl-example {
+    background: var(--body-bg, #0f0f23);
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius-sm, 4px);
+    padding: 0.75rem 1rem;
+}
+
+.tokenmgr-curl-example pre {
+    margin: 0;
+    font-size: 0.8rem;
+    overflow-x: auto;
+}
+
+.tokenmgr-curl-example code {
+    font-family: monospace;
+    color: var(--body-fg);
+}
+
+/* Modal */
+.tokenmgr-modal {
+    background: var(--card-bg, #1a1a2e);
+    color: var(--body-fg);
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius, 8px);
+    padding: 1.5rem;
+    max-width: 450px;
+}
+
+.tokenmgr-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* btn-danger (in case not defined by base) */
+.btn-danger {
+    background: var(--delete-button-bg, #dc3545);
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm, 4px);
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}

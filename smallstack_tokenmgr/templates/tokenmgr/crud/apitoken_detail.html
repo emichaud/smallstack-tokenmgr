@@ -1,0 +1,91 @@
+{% extends "tokenmgr/base.html" %}
+{% load theme_tags crud_tags %}
+
+{% block title %}{{ object.name }}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block page_header %}
+<div class="page-header-bleed page-header-with-actions">
+    <div class="page-header-content">
+        <h1>{{ object.name }}</h1>
+        <p class="page-subtitle">
+            <code>{{ object.prefix }}...</code>
+            {% if object.is_active %}
+                <span class="badge badge-success">Active</span>
+            {% elif object.revoked_at %}
+                <span class="badge badge-error">Revoked</span>
+            {% else %}
+                <span class="badge badge-warning">Inactive</span>
+            {% endif %}
+        </p>
+        <nav style="margin-top: 0.5rem; font-size: 0.8rem;">
+            <a href="{% url 'website:home' %}" style="color: var(--body-quiet-color); text-decoration: none;">Home</a>
+            <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+            <a href="{% url 'tokenmgr:token-list' %}" style="color: var(--body-quiet-color); text-decoration: none;">API Tokens</a>
+            <span style="color: var(--body-quiet-color); margin: 0 0.3rem;">/</span>
+            <span style="color: var(--body-fg);">{{ object.name }}</span>
+        </nav>
+    </div>
+    <div class="page-header-actions">
+        {% if object.is_active %}
+        <button type="button" class="btn-danger" onclick="document.getElementById('revoke-modal').showModal()">
+            Revoke Token
+        </button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="tokenmgr-detail-grid">
+    <div class="card">
+        <div class="card-header"><h2>Token Details</h2></div>
+        <div class="card-body">
+            {% crud_detail %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Usage Statistics</h2>
+            <div class="tokenmgr-time-range">
+                {% for h in "1,6,24,168"|make_list %}{% endfor %}
+                <button class="btn-sm {% if selected_hours == 1 %}active{% endif %}"
+                    hx-get="{% url 'tokenmgr:token-stats' pk=object.pk %}?hours=1"
+                    hx-target="#stats-container">1h</button>
+                <button class="btn-sm {% if selected_hours == 6 %}active{% endif %}"
+                    hx-get="{% url 'tokenmgr:token-stats' pk=object.pk %}?hours=6"
+                    hx-target="#stats-container">6h</button>
+                <button class="btn-sm {% if selected_hours == 24 %}active{% endif %}"
+                    hx-get="{% url 'tokenmgr:token-stats' pk=object.pk %}?hours=24"
+                    hx-target="#stats-container">24h</button>
+                <button class="btn-sm {% if selected_hours == 168 %}active{% endif %}"
+                    hx-get="{% url 'tokenmgr:token-stats' pk=object.pk %}?hours=168"
+                    hx-target="#stats-container">7d</button>
+            </div>
+        </div>
+        <div class="card-body" id="stats-container">
+            {% include "tokenmgr/includes/stats_cards.html" with stats=token_stats %}
+        </div>
+    </div>
+</div>
+
+{% if object.is_active %}
+{% include "tokenmgr/includes/revoke_modal.html" %}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script>
+document.querySelectorAll('.tokenmgr-time-range button').forEach(function(btn) {
+    btn.addEventListener('htmx:afterRequest', function() {
+        document.querySelectorAll('.tokenmgr-time-range button').forEach(function(b) {
+            b.classList.remove('active');
+        });
+        btn.classList.add('active');
+    });
+});
+</script>
+{% endblock %}
